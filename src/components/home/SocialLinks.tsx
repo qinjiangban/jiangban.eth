@@ -31,14 +31,14 @@ export default function SocialLinks({ locale }: LocaleProps) {
       icon: <GitHubIcon className="w-6 h-6 text-black" />,
     },
     {
-      onClick: () => setIsChannelsModalOpen(true),
-      title: pick(content.channels, locale),
-      icon: <ShipinhaoIcon />,
-    },
-    {
       onClick: () => setIsOAModalOpen(true),
       title: pick(content.officialAccount, locale),
       icon: <WeChatIcon className="w-6 h-6 text-[#07C160]" />,
+    },
+    {
+      onClick: () => setIsChannelsModalOpen(true),
+      title: pick(content.channels, locale),
+      icon: <ShipinhaoIcon />,
     },
   ];
 
