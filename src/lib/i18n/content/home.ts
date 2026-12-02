@@ -62,6 +62,12 @@ export type HomeContent = {
       platformTag: string;
       href: string;
     };
+    /** 《中本聪是AI》科幻悬疑短文小说：公众号合集，外链 */
+    novel: {
+      title: LocalizedText;
+      tag: LocalizedText;
+      href: string;
+    };
   };
 
   /** 页面底部站点标识 */
@@ -160,6 +166,17 @@ export const homeContent: HomeContent = {
       },
       platformTag: "WorkBuddy",
       href: "https://www.workbuddy.cn/share/asset?shareCode=y5oPOCqNbuuzAv8tZ2Nn2M&sig=wwxzF0TmO6fNW_O2",
+    },
+    novel: {
+      title: {
+        zh: "《中本聪是AI》科幻悬疑短文小说",
+        en: "Satoshi Nakamoto Is AI — A Sci-Fi Mystery Novel",
+      },
+      tag: {
+        zh: "小说",
+        en: "Novel",
+      },
+      href: "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzY5NjQzOTUzMQ==&action=getalbum&album_id=4678323797933195268#wechat_redirect",
     },
   },
 

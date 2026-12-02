@@ -127,6 +127,22 @@ export default function Projects({ locale }: LocaleProps) {
               />
             }
           />
+
+          <ProjectRow
+            title={pick(content.novel.title, locale)}
+            tag={pick(content.novel.tag, locale)}
+            href={content.novel.href}
+            icon={
+              /* 公众号合集封面，裁成方形作为列表图标 */
+              <Image
+                src="/logo/satoshi-ai.jpg"
+                alt=""
+                width={40}
+                height={40}
+                className="size-full object-cover"
+              />
+            }
+          />
         </div>
       </div>
     </section>

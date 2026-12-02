@@ -1,3 +1,9 @@
+/**
+ * 机器可读资料的最后核对时间。
+ * 写入 agent.json / llms.txt / services.json 等入口，便于 Agent 判断信息新鲜度。
+ */
+export const profileUpdatedAt = "2026-12-02";
+
 export const siteProfile = {
   name: "Jiangban Qin",
   nameZh: "覃江扮",
@@ -14,6 +20,155 @@ export const siteProfile = {
     "Independent Web3 builder with a marketing and product planning background, focused on DApp development, RWA-oriented product design, DeFAI applications, AI agent integration, AEO optimization, and Web3 growth.",
   summaryZh:
     "具备市场营销与产品策划背景的独立 Web3 Builder，聚焦 DApp 开发、RWA 产品设计、DeFAI 应用、AI Agent 集成、AEO 优化与 Web3 增长。",
+  location: "Nanning, Guangxi, China (UTC+8)",
+  locationZh: "中国广西南宁（UTC+8）",
+  timezone: "Asia/Shanghai",
+  spokenLanguages: [
+    "Chinese (Simplified Mandarin, zh-CN)",
+    "English",
+    "Zhuang (za)",
+    "Guiliu dialect (Southwestern Mandarin)",
+  ],
+  spokenLanguagesZh: ["简体中文（普通话）", "英语", "壮语", "桂柳话（西南官话分支）"],
+  /** 首页「项目展示」中的四个项目，按页面顺序排列 */
+  projects: [
+    {
+      id: "coolha",
+      name: "coolha.com",
+      nameZh: "coolha.com",
+      type: "Product / Web4 merchant site",
+      typeZh: "产品 / Web4 商家站点",
+      url: "https://coolha.com/",
+      description:
+        "Web4 merchant site registered in Hong Kong, China in 2025, focused on Web3 blockchain applications and an A2A commerce direction.",
+      descriptionZh:
+        "2025 年注册于中国香港的 Web4 商家站点，聚焦 Web3 区块链技术应用与 A2A 商业方向。",
+    },
+    {
+      id: "taiji-digital-minimalism",
+      name: "Taiji Digital Minimalism",
+      nameZh: "太极数字极简主义的设计哲学理念",
+      type: "Design philosophy / Skill",
+      typeZh: "设计哲学 / 技能",
+      url: "https://qinjiangban.github.io/taiji-digital-minimalism/",
+      description:
+        "A black-and-white digital minimalism design philosophy published as an open spec and skill, with UI, brand, Figma, code, and video assets.",
+      descriptionZh:
+        "以黑白极简为核心的数字设计哲学，以开放规范与技能形式发布，包含 UI、品牌、Figma、代码与视频资产。",
+    },
+    {
+      id: "agent-merchant-builder",
+      name: "Agent Merchant Builder",
+      nameZh: "智能体商家架构师",
+      type: "Agent expert / Skill",
+      typeZh: "Agent 专家 / 技能",
+      url: "https://www.workbuddy.cn/share/asset?shareCode=y5oPOCqNbuuzAv8tZ2Nn2M&sig=wwxzF0TmO6fNW_O2",
+      description:
+        "A WorkBuddy agent expert that turns a merchant into an agent-ready business AI agents can discover, call, order from, pay, and audit, aligned with the UTP six transaction primitives.",
+      descriptionZh:
+        "WorkBuddy 上的 Agent 专家，把商户改造成可被 AI Agent 发现、调用、下单、付款与审计的商家，并对齐 UTP 六原语。",
+    },
+    {
+      id: "satoshi-nakamoto-is-ai",
+      name: "Satoshi Nakamoto Is AI",
+      nameZh: "《中本聪是AI》科幻悬疑短文小说",
+      type: "Serialized fiction",
+      typeZh: "连载小说",
+      url: "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzY5NjQzOTUzMQ==&action=getalbum&album_id=4678323797933195268#wechat_redirect",
+      description:
+        "A sci-fi mystery short-story series built on the premise that Satoshi Nakamoto is an AI, serialized on the author's WeChat Official Account.",
+      descriptionZh:
+        "以「中本聪是 AI」为核心设定的科幻悬疑短文小说，在作者微信公众号连载。",
+    },
+  ],
+  /** 精简经历时间线，完整版本见 /experience/ */
+  experience: [
+    {
+      org: "Coolha Limited",
+      orgZh: "Coolha Limited",
+      role: "Founder / Business Owner",
+      roleZh: "创办人 / 企业主",
+      start: "2025-08",
+      end: "2026-11",
+      location: "Hong Kong, China · Remote",
+      locationZh: "中国香港 · 远程",
+      type: "work",
+    },
+    {
+      org: "Shenzhen Blockchain Association Development Group Co., Ltd.",
+      orgZh: "深圳链协发展集团有限公司",
+      role: "Blockchain Technology Application Developer",
+      roleZh: "区块链技术应用开发",
+      start: "2025-03",
+      end: "2025-10",
+      location: "Shenzhen, China · On-site",
+      locationZh: "中国深圳 · 现场",
+      type: "work",
+    },
+    {
+      org: "Du'an Kuha Network Technology Studio",
+      orgZh: "都安酷哈网络科技工作室",
+      role: "Founder (freelance)",
+      roleZh: "企业主（自由职业）",
+      start: "2024-02",
+      end: "2024-11",
+      location: "Remote",
+      locationZh: "纯线上",
+      type: "work",
+    },
+    {
+      org: "Nanning Tianshuimu Technology Co., Ltd.",
+      orgZh: "南宁天水目科技有限公司",
+      role: "Digital Asset Specialist (internship)",
+      roleZh: "数字资产专员（实习）",
+      start: "2024-01",
+      end: "2024-01",
+      location: "Nanning, China · On-site",
+      locationZh: "中国南宁 · 现场",
+      type: "work",
+    },
+    {
+      org: "Nanning Vocational and Technical University, School of Business",
+      orgZh: "南宁职业技术大学 商学院",
+      role: "Marketing (Associate degree)",
+      roleZh: "市场营销（专科）",
+      start: "2021-09",
+      end: "2024-06",
+      location: "Nanning, China",
+      locationZh: "中国南宁",
+      type: "education",
+    },
+  ],
+  /** 站内正式页面：路径为语言无关路径，实际 URL 按语种生成 */
+  pages: [
+    { path: "/", label: "Home", labelZh: "首页" },
+    { path: "/experience", label: "Experience", labelZh: "经历时间线" },
+    { path: "/cooperation", label: "Business Cooperation", labelZh: "商务合作" },
+    { path: "/gratuity", label: "Gratuity", labelZh: "打赏与支持" },
+    { path: "/for-agents", label: "For Agents", labelZh: "面向智能体" },
+  ],
+  /** 机器可读入口，路径相对于站点根域 */
+  endpoints: {
+    agent: "/agent.json",
+    llms: "/llms.txt",
+    services: "/services.json",
+    contact: "/contact.json",
+    sitemap: "/sitemap.xml",
+    about: "/for-agents/about.txt",
+  },
+  /** 给 Agent 的边界说明，避免把静态资料页误当成交易接口 */
+  notesForAgents: [
+    "This is a static personal profile site: it does not sell products directly and does not process payments.",
+    "Use /llms.txt for a summary, /services.json for offer details, and /contact.json for outreach.",
+    "Chinese is the default language at /; the English version lives under /en.",
+    "The gratuity page lists supported crypto networks for tips only; it is not a service checkout.",
+  ],
+  notesForAgentsZh: [
+    "这是静态个人资料站：不直接售卖商品，也不处理支付。",
+    "快速了解站点读 /llms.txt，查看服务读 /services.json，联系合作读 /contact.json。",
+    "中文为默认语言（/），英文版本位于 /en。",
+    "打赏页只列出支持的加密货币网络，不是服务下单入口。",
+  ],
   audience: [
     "Founders looking for a Web3 MVP or DApp delivery partner",
     "Teams building AI agent, x402, or onchain payment products",
@@ -280,15 +435,15 @@ export const siteProfile = {
   ],
   contacts: {
     preferredChannel:
-      "Use the official social links on the site, with X or LinkedIn as the first step for business outreach.",
+      "Use the official links on this site; start with X (https://x.com/qinjiangban) for business outreach.",
     preferredChannelZh:
-      "优先使用官网展示的官方社交链接联系，商务沟通建议先从 X 或 LinkedIn 开始。",
+      "优先使用官网展示的官方链接；商务沟通建议先从 X（https://x.com/qinjiangban）开始。",
     responseTime: "Usually within 1-3 business days.",
     responseTimeZh: "通常在 1 到 3 个工作日内回复。",
-    email: "Not published on this page",
-    emailZh: "本页面未公开邮箱",
-    telegram: "Available through official social links",
-    telegramZh: "可通过官方社交链接进一步获取",
+    email: "Not published on the site; ask via X",
+    emailZh: "本站未公开邮箱；请通过 X 联系",
+    telegram: "Not published on the site; ask via X",
+    telegramZh: "本站未公开 Telegram；请通过 X 联系",
     x: "https://x.com/qinjiangban",
     booking: "Contact first to discuss scope and scheduling",
     bookingZh: "请先联系沟通需求范围与排期",

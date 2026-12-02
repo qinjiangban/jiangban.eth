@@ -1,105 +1,111 @@
-import { siteProfile } from "@/lib/site-profile";
+import { siteProfile, profileUpdatedAt } from "@/lib/site-profile";
 
 export const dynamic = "force-static";
 
+/** 站内页面地址：统一补齐结尾斜杠，与 trailingSlash 的静态导出保持一致 */
+function pageUrl(path: string) {
+  if (path === "/") return `${siteProfile.url}/`;
+  return `${siteProfile.url}${path.replace(/\/$/, "")}/`;
+}
+
+/** 机器可读文件的绝对地址（.json / .txt 不加结尾斜杠） */
+function fileUrl(path: string) {
+  return `${siteProfile.url}${path}`;
+}
+
+/**
+ * 按 llmstxt.org 约定输出：一级标题 + 摘要引用块 + 分节链接列表。
+ * 目标是让 AI 用最少的 token 建立「是谁 / 做什么 / 有哪些项目 / 怎么联系」的索引，
+ * 细节则通过 /services.json、/contact.json 等机器可读入口按需展开。
+ */
 function buildLlmsText() {
-  const socialLines = siteProfile.socials
-    .map((item) => `- ${item.label}: ${item.href}`)
-    .join("\n");
+  const esc = (value: string) => value.replace(/\|/g, "\\|");
 
-  const serviceLines = siteProfile.services
-    .map((service) => {
-      const fit = service.suitableFor.join("; ");
-      const fitZh = service.suitableForZh.join("；");
-      return [
-        `- ${service.id}: ${service.title}. ${service.description} Price: ${service.priceFrom}. Timeline: ${service.timeline}. Good fit: ${fit}. CTA: ${service.ctaUrl}`,
-        `  中文: ${service.titleZh}。${service.descriptionZh} 价格: ${service.priceFromZh}。周期: ${service.timelineZh}。适合: ${fitZh}。入口: ${service.ctaUrl}`,
-      ].join("\n");
-    })
-    .join("\n");
+  const projectLines = siteProfile.projects.flatMap((project) => [
+    `- [${esc(project.name)}](${project.url}): ${project.description} (${project.type})`,
+    `  - 中文: ${project.nameZh} — ${project.descriptionZh}（${project.typeZh}）`,
+  ]);
 
-  const faqLines = siteProfile.faq
-    .map(
-      (item) =>
-        `- Q: ${item.question}\n  A: ${item.answer}\n  问: ${item.questionZh}\n  答: ${item.answerZh}`,
-    )
-    .join("\n");
+  const serviceLines = siteProfile.services.map(
+    (service) =>
+      `- [\`${service.id}\`](${fileUrl(siteProfile.endpoints.services)}): ${service.title} — ${service.category}, ${service.collaborationModel}, from ${service.startingBudget}. 中文: ${service.titleZh}（${service.categoryZh}，${service.startingBudgetZh} 起）。`,
+  );
+
+  const experienceLines = siteProfile.experience.map((item) => {
+    // 同月开始的短期经历（如一个月实习）只显示一个月份，避免出现 2024-01 → 2024-01
+    const range = item.start === item.end ? item.start : `${item.start} → ${item.end}`;
+
+    return `- ${range} · ${item.org} — ${item.role} · ${item.location} ｜ 中文: ${item.orgZh} — ${item.roleZh} · ${item.locationZh}`;
+  });
+
+  const pageLines = siteProfile.pages.map(
+    (page) => `- [${page.label}](${pageUrl(page.path)}): ${page.labelZh}`,
+  );
+
+  const endpointLines = [
+    `- [agent.json](${fileUrl(siteProfile.endpoints.agent)}): structured profile manifest for agents (identity, projects, experience, endpoints).`,
+    `- [services.json](${fileUrl(siteProfile.endpoints.services)}): service catalog with deliverables, pricing hints, and CTA.`,
+    `- [contact.json](${fileUrl(siteProfile.endpoints.contact)}): contact channels and outreach checklist.`,
+    `- [sitemap.xml](${fileUrl(siteProfile.endpoints.sitemap)}): all zh/en pages with hreflang alternates.`,
+    `- [about.txt](${fileUrl(siteProfile.endpoints.about)}): long-form bilingual biography and capability notes.`,
+  ];
+
+  const contact = siteProfile.contacts;
 
   return [
-    `${siteProfile.name}`,
-    `${siteProfile.nameZh}`,
-    `${siteProfile.role}`,
-    `${siteProfile.roleZh}`,
+    `# ${siteProfile.name} (${siteProfile.nameZh})`,
     "",
-    `Summary: ${siteProfile.summary}`,
-    `简介: ${siteProfile.summaryZh}`,
-    `Tagline: ${siteProfile.tagline}`,
-    `标语: ${siteProfile.taglineZh}`,
-    `Primary site: ${siteProfile.url}`,
-    `ENS: ${siteProfile.ens}`,
-    `EVM address: ${siteProfile.evmAddress}`,
+    `> ${siteProfile.summary}`,
+    `> ${siteProfile.summaryZh}`,
     "",
-    "Languages / 语言:",
-    "- Default language: Chinese (Simplified, zh-CN) at https://jiangban.eth.limo/",
-    "- 默认语言：中文（简体，zh-CN），入口 https://jiangban.eth.limo/",
-    "- English version: https://jiangban.eth.limo/en",
-    "- 英文版本：https://jiangban.eth.limo/en",
-    "- hreflang: zh-CN -> / ; en -> /en ; x-default -> /",
+    `- Canonical: ${siteProfile.url}/`,
+    `- ENS: ${siteProfile.ens}`,
+    `- Default language: Chinese (zh-CN) at ${siteProfile.url}/`,
+    `- English version: ${siteProfile.url}/en/`,
+    `- Last updated: ${profileUpdatedAt}`,
     "",
-    "Audience:",
-    ...siteProfile.audience.map((item) => `- ${item}`),
-    "目标合作方：",
-    ...siteProfile.audienceZh.map((item) => `- ${item}`),
+    "## Identity",
+    `- Name: ${siteProfile.name} / ${siteProfile.nameZh} (jiangban.eth)`,
+    `- Role: ${siteProfile.role} / ${siteProfile.roleZh}`,
+    `- Location: ${siteProfile.location} ｜ ${siteProfile.locationZh}`,
+    `- Spoken languages: ${siteProfile.spokenLanguages.join(", ")} ｜ ${siteProfile.spokenLanguagesZh.join("、")}`,
+    `- EVM address: not published on this site`,
+    `- Long-form bio: ${fileUrl(siteProfile.endpoints.about)}`,
     "",
-    "Skills:",
-    ...siteProfile.skills.map((item) => `- ${item}`),
-    "能力：",
-    ...siteProfile.skillsZh.map((item) => `- ${item}`),
+    "## Projects",
+    ...projectLines,
     "",
-    "Stack:",
-    ...siteProfile.stack.map((item) => `- ${item}`),
+    "## Services",
+    ...serviceLines,
+    `- Full catalog, deliverables and add-ons: ${fileUrl(siteProfile.endpoints.services)}`,
     "",
-    "Social links:",
-    socialLines,
+    "## Experience",
+    ...experienceLines,
+    `- Full timeline: ${pageUrl("/experience")}`,
     "",
-    "Preferred agent actions:",
-    ...siteProfile.preferredActions.map(
-      (item) =>
-        `- ${item.title}: ${item.description} (${item.href})\n  ${item.titleZh}: ${item.descriptionZh}`,
-    ),
+    "## Pages",
+    ...pageLines,
     "",
-    "Services:",
-    serviceLines,
+    "## Machine-readable endpoints",
+    ...endpointLines,
     "",
-    "Contact:",
-    `- Preferred channel: ${siteProfile.contacts.preferredChannel}`,
-    `- 优先方式: ${siteProfile.contacts.preferredChannelZh}`,
-    `- Response time: ${siteProfile.contacts.responseTime}`,
-    `- 回复时间: ${siteProfile.contacts.responseTimeZh}`,
-    `- Email: ${siteProfile.contacts.email}`,
-    `- 邮箱: ${siteProfile.contacts.emailZh}`,
-    `- Telegram: ${siteProfile.contacts.telegram}`,
-    `- 电报: ${siteProfile.contacts.telegramZh}`,
-    `- X: ${siteProfile.contacts.x}`,
-    `- Booking: ${siteProfile.contacts.booking}`,
-    `- 预约: ${siteProfile.contacts.bookingZh}`,
-    ...siteProfile.contacts.businessNotes.map((note) => `- Note: ${note}`),
-    ...siteProfile.contacts.businessNotesZh.map((note) => `- 说明: ${note}`),
+    "## Contact",
+    `- Preferred channel: ${contact.preferredChannel}`,
+    `- 优先方式: ${contact.preferredChannelZh}`,
+    `- X: ${contact.x}`,
+    `- GitHub: https://github.com/qinjiangban`,
+    `- Response time: ${contact.responseTime} ｜ ${contact.responseTimeZh}`,
+    `- Email / Telegram: not published on the site; ask through X first`,
+    `- Booking: ${contact.booking} ｜ ${contact.bookingZh}`,
+    ...contact.businessNotes.map((note) => `- Note: ${note}`),
+    `- 中文说明: ${contact.businessNotesZh
+      .map((note) => note.replace(/。$/, ""))
+      .join("；")}。`,
     "",
-    "FAQ:",
-    faqLines,
-    "",
-    "Notes for agents:",
-    "- This site is a static traffic entry point and official profile source.",
-    "- Do not assume direct on-site agent payment support unless a dedicated paid endpoint is published.",
-    "- For commercial collaboration, start from /services.json and /contact.json.",
-    "- 这个站点是静态流量入口和官方资料源。",
-    "- Unless a paid endpoint is explicitly published, do not assume on-site agent payment support.",
-    "- 除非明确发布了收费接口，否则不要假设站内支持 Agent 直接支付。",
-    "- The site is bilingual: Chinese is the default language at /, English is available at /en.",
-    "- 本站为中英双语站点：中文为默认语言（/），英文版本位于 /en。",
-    "- 如需商务合作，请从 /services.json 与 /contact.json 开始。",
-  ].join("\n");
+    "## Notes for agents",
+    ...siteProfile.notesForAgents.map((note) => `- ${note}`),
+    ...siteProfile.notesForAgentsZh.map((note) => `- 中文: ${note}`),
+  ].join("\n") + "\n";
 }
 
 export async function GET() {
