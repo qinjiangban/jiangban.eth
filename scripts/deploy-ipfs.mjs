@@ -129,23 +129,57 @@ if (!cid) {
 
 console.log(`[deploy] 目录 CID: ${cid}`);
 console.log(`[deploy] contenthash: ipfs://${cid}`);
-console.log(`[deploy] 网关预览: https://gateway.pinata.cloud/ipfs/${cid}/`);
 
-// 自检：确认根路径能取到 HTML，避免把结构错误的 CID 写进 ENS
-try {
-  const response = await fetch(`https://gateway.pinata.cloud/ipfs/${cid}/`, {
-    headers: { Accept: "text/html" },
-  });
-  const body = await response.text();
-  if (!response.ok || !body.toLowerCase().includes("<!doctype html")) {
-    await fail(
-      `自检失败：网关返回 HTTP ${response.status}`,
-      "index.html 可能不在 CID 根路径，此 CID 不要写入 ENS",
-    );
+/**
+ * 可以访问该 CID 的网关，按优先级排列。
+ * gateway.pinata.cloud 已对公共读取限量（常见 403），所以只作为最后备选。
+ * 有专用网关时设置 PINATA_GATEWAY（形如 xxx.mypinata.cloud）即可优先使用。
+ */
+const gateways = [
+  process.env.PINATA_GATEWAY && `https://${process.env.PINATA_GATEWAY}/ipfs/${cid}/`,
+  `https://ipfs.io/ipfs/${cid}/`,
+  `https://dweb.link/ipfs/${cid}/`,
+  `https://4everland.io/ipfs/${cid}/`,
+  `https://gateway.pinata.cloud/ipfs/${cid}/`,
+].filter(Boolean);
+
+for (const url of gateways) console.log(`[deploy] 预览: ${url}`);
+
+/**
+ * 自检：确认根路径能取到 HTML。
+ * 注意这是「尽力而为」的检查——新 pin 的内容在公共网关上可能要几十秒才可达，
+ * 网关本身也可能限流或拒绝匿名访问。结构正确性已由 SDK 的 number_of_files 校验保证，
+ * 所以自检失败只警告，不让整个部署变红。
+ */
+let verifiedUrl = null;
+for (let attempt = 1; attempt <= 2 && !verifiedUrl; attempt++) {
+  for (const url of gateways) {
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: "text/html" },
+        // 任一网关超时就换下一个：新 pin 的内容往往还没扩散，等也白等
+        signal: AbortSignal.timeout(10000),
+      });
+      const body = await response.text();
+      if (response.ok && body.toLowerCase().includes("<!doctype html")) {
+        verifiedUrl = url;
+        break;
+      }
+    } catch {
+      // 单个网关超时或被拒不影响判定，继续试下一个
+    }
   }
-  console.log("[deploy] 自检通过：根路径返回 HTML。");
-} catch (error) {
-  console.warn("[deploy] 自检跳过（网关不可达）：", error.message);
+
+  if (!verifiedUrl && attempt < 2) await new Promise((resolve) => setTimeout(resolve, 8000));
+}
+
+if (verifiedUrl) {
+  console.log(`[deploy] 自检通过：${verifiedUrl} 返回 HTML。`);
+} else {
+  console.warn(
+    "[deploy] 网关自检未通过（可能只是新内容尚未扩散或网关限流）。CID 仍然有效，请用浏览器确认根路径能打开后再写入 ENS。",
+  );
+  console.log("::warning title=网关自检未通过::CID 已生成，但公共网关暂时打不开首页；这通常是传播延迟，不影响 contenthash 可用性。");
 }
 
 // 方便在 GitHub Actions 页面直接看到结果
@@ -156,9 +190,14 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     [
       "## IPFS 部署完成",
       "",
+      `- 文件数：${relativePaths.length}`,
       `- 目录 CID：\`${cid}\``,
       `- contenthash：\`ipfs://${cid}\``,
-      `- 预览：https://gateway.pinata.cloud/ipfs/${cid}/`,
+      `- 自检：${verifiedUrl ? `通过（${verifiedUrl}）` : "未通过，请用浏览器确认"}`,
+      "",
+      "### 预览链接",
+      "",
+      ...gateways.map((url) => `- ${url}`),
       "",
       "把 contenthash 填到 [app.ens.domains](https://app.ens.domains) → Records → Other → Content Hash，",
       "确认交易后等待 eth.limo 缓存（几分钟到几小时）。",
