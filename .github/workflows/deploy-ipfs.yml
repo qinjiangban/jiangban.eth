@@ -18,13 +18,20 @@ jobs:
     env:
       PINATA_JWT: ${{ secrets.PINATA_JWT }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # 令牌缺失是最常见的失败原因，放在最前面快速失败，并用注解直接显示在运行页
+      - name: Check Pinata token
+        if: env.PINATA_JWT == ''
+        run: |
+          echo "::error title=PINATA_JWT 未配置::仓库 Settings → Secrets and variables → Actions → Secrets 中新建名为 PINATA_JWT 的 Secret（注意是 Secrets 标签，不是 Variables），值是以 eyJ 开头的完整 JWT。"
+          exit 1
 
       - uses: pnpm/action-setup@v4
         with:
           version: 9.10.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
