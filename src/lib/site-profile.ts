@@ -30,19 +30,31 @@ export const siteProfile = {
     "Guiliu dialect (Southwestern Mandarin)",
   ],
   spokenLanguagesZh: ["简体中文（普通话）", "英语", "壮语", "桂柳话（西南官话分支）"],
-  /** 首页「项目展示」中的四个项目，按页面顺序排列 */
+  /** 首页「项目展示」中的项目，顺序与页面保持一致 */
   projects: [
     {
       id: "coolha",
       name: "coolha.com",
       nameZh: "coolha.com",
-      type: "Product / Web4 merchant site",
-      typeZh: "产品 / Web4 商家站点",
+      type: "Product / Web4 / AaaS / RWA",
+      typeZh: "产品 / Web4 / AaaS / RWA",
       url: "https://coolha.com/",
       description:
         "Web4 merchant site registered in Hong Kong, China in 2025, focused on Web3 blockchain applications and an A2A commerce direction.",
       descriptionZh:
         "2025 年注册于中国香港的 Web4 商家站点，聚焦 Web3 区块链技术应用与 A2A 商业方向。",
+    },
+    {
+      id: "agentbus",
+      name: "agentbus.top",
+      nameZh: "agentbus.top",
+      type: "DSH plugin / Agent marketplace",
+      typeZh: "DSH 插件 / 智能体市场",
+      url: "https://agentbus.top/",
+      description:
+        "An agent-business plugin site and index-only agent marketplace: merchants keep their own storefront and ledger, while buyers discover merchants and place orders directly inside their AI workspace.",
+      descriptionZh:
+        "智能体商务插件官网与只做索引的智能体市场：商家自持店头与账本，买家在 AI 工作台里发现商家并直接下单。",
     },
     {
       id: "taiji-digital-minimalism",

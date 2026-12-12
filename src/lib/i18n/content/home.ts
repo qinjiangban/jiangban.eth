@@ -1,4 +1,4 @@
-import type { LocalizedText } from "./types";
+import type { LocalizedList, LocalizedText } from "./types";
 
 /**
  * 首页全部双语文案。
@@ -45,27 +45,31 @@ export type HomeContent = {
     /** coolha.com：我创建的产品，外链 */
     coolha: {
       title: string;
-      tag: LocalizedText;
+      tags: LocalizedList;
+      href: string;
+    };
+    /** agentbus.top：智能体商务插件与索引市场，外链 */
+    agentbus: {
+      title: string;
+      tags: LocalizedList;
       href: string;
     };
     /** 太极数字极简主义：设计哲学技能，外链 */
     taiji: {
       title: LocalizedText;
-      tag: LocalizedText;
+      tags: LocalizedList;
       href: string;
     };
     /** 智能体商家架构师：Agent 专家 */
     agentMerchant: {
       title: LocalizedText;
-      tag: LocalizedText;
-      /** 平台标签：WorkBuddy 为专有名词，两种语言一致 */
-      platformTag: string;
+      tags: LocalizedList;
       href: string;
     };
     /** 《中本聪是AI》科幻悬疑短文小说：公众号合集，外链 */
     novel: {
       title: LocalizedText;
-      tag: LocalizedText;
+      tags: LocalizedList;
       href: string;
     };
   };
@@ -138,20 +142,28 @@ export const homeContent: HomeContent = {
     },
     coolha: {
       title: "coolha.com",
-      tag: {
-        zh: "产品",
-        en: "Product",
+      tags: {
+        zh: ["产品", "Web4", "AaaS", "RWA"],
+        en: ["Product", "Web4", "AaaS", "RWA"],
       },
       href: "https://coolha.com/",
+    },
+    agentbus: {
+      title: "agentbus.top",
+      tags: {
+        zh: ["DSH Plugin", "智能体市场", "智能体商家"],
+        en: ["DSH Plugin", "Agent Marketplace", "Agent Merchant"],
+      },
+      href: "https://agentbus.top/",
     },
     taiji: {
       title: {
         zh: "太极数字极简主义的设计哲学理念",
         en: "Taiji Digital Minimalism",
       },
-      tag: {
-        zh: "技能",
-        en: "Skill",
+      tags: {
+        zh: ["技能"],
+        en: ["Skill"],
       },
       href: "https://qinjiangban.github.io/taiji-digital-minimalism/",
     },
@@ -160,11 +172,10 @@ export const homeContent: HomeContent = {
         zh: "智能体商家架构师",
         en: "Agent Commerce Architect",
       },
-      tag: {
-        zh: "Agent 专家",
-        en: "Agent Expert",
+      tags: {
+        zh: ["Agent 专家", "WorkBuddy"],
+        en: ["Agent Expert", "WorkBuddy"],
       },
-      platformTag: "WorkBuddy",
       href: "https://www.workbuddy.cn/share/asset?shareCode=y5oPOCqNbuuzAv8tZ2Nn2M&sig=wwxzF0TmO6fNW_O2",
     },
     novel: {
@@ -172,9 +183,9 @@ export const homeContent: HomeContent = {
         zh: "《中本聪是AI》科幻悬疑短文小说",
         en: "Satoshi Nakamoto Is AI — A Sci-Fi Mystery Novel",
       },
-      tag: {
-        zh: "小说",
-        en: "Novel",
+      tags: {
+        zh: ["小说"],
+        en: ["Novel"],
       },
       href: "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzY5NjQzOTUzMQ==&action=getalbum&album_id=4678323797933195268#wechat_redirect",
     },

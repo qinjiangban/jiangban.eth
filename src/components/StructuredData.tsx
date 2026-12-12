@@ -17,6 +17,7 @@ const SAME_AS = [
 /** 把首页项目映射为 schema.org 类型，便于 AI 区分站点、作品、软件与书籍 */
 const PROJECT_SCHEMA_TYPE: Record<string, string> = {
   coolha: "WebSite",
+  agentbus: "WebSite",
   "taiji-digital-minimalism": "CreativeWork",
   "agent-merchant-builder": "SoftwareApplication",
   "satoshi-nakamoto-is-ai": "Book",

@@ -32,6 +32,8 @@ Machine-readable: /llms.txt · /agent.json · /services.json · /contact.json
 
 * coolha.com — 2025 年注册于中国香港的 Web4 商家站点，聚焦 Web3 区块链技术应用与 A2A 商业方向。
   https://coolha.com/
+* agentbus.top — 智能体商务插件官网与只做索引的智能体市场：商家自持店头与账本，买家在 AI 工作台里发现商家并直接下单。
+  https://agentbus.top/
 * 太极数字极简主义的设计哲学理念 — 黑白极简的设计哲学，以开放规范与技能形式发布，包含 UI、品牌、Figma、代码与视频资产。
   https://qinjiangban.github.io/taiji-digital-minimalism/
 * 智能体商家架构师 — WorkBuddy 上的 Agent 专家，把商户改造成可被 AI Agent 发现、调用、下单、付款与审计的商家，对齐 UTP 六原语。
