@@ -94,32 +94,48 @@ pnpm start
 
 ## 📦 去中心化部署指南
 
-本项目已被配置为纯静态输出（`output: 'export'`），您可以将其部署到任何支持静态托管的服务上，这里推荐使用 **4EVERLAND** 或 **Fleek** 部署到去中心化网络。
+本项目已被配置为纯静态输出（`output: 'export'`），可部署到任何 IPFS 固定服务。当前方案是 **Pinata + GitHub Actions**：
 
-### 使用 4EVERLAND 部署至 IPFS
+- 4EVERLAND 控制台已不可用（`dashboard.4everland.org` 返回 404），不再作为推荐路径。
+- Fleek Hosting 已于 2026-01-31 停止服务，也不要用旧教程里的 Fleek 流程。
 
-1. 将您的代码推送到 GitHub。
-2. 登录 [4EVERLAND Dashboard](https://dashboard.4everland.org/)，选择 **Hosting** -> **New Project**。
-3. 导入您的 GitHub 仓库。
-4. 在构建配置（Build Configuration）中选择：
-   - **Framework Preset**: `Next.js`
-   - **Build Command**: `next build` (或 `pnpm build`)
-   - **Output Directory**: `out`
-5. 点击 **Deploy**。4EVERLAND 会自动构建并将 `out` 目录中的文件发布到 IPFS。
+### 使用 Pinata 部署至 IPFS（自动）
+
+1. 在 [Pinata](https://app.pinata.cloud/developers/api-keys) 创建 API Key，拿到 **JWT**。
+2. 在 GitHub 仓库 `Settings → Secrets and variables → Actions` 添加 `PINATA_JWT`。
+3. 推送到 `main` 分支，工作流 `.github/workflows/deploy-ipfs.yml` 会自动：
+   - 安装依赖并执行 `pnpm build`；
+   - 用 `scripts/deploy-ipfs.mjs` 把 `out/` 作为**目录**上传到 Pinata；
+   - 输出目录 CID、`ipfs://<cid>` 和网关预览链接，并做一次根路径自检。
+4. 在 Actions 运行摘要里复制 **contenthash**（`ipfs://<cid>`）。
+
+### 手动部署（不走 CI）
+
+```bash
+pnpm build
+PINATA_JWT=你的JWT pnpm deploy:ipfs
+```
+
+只想检查文件结构、不上传时：
+
+```bash
+node scripts/deploy-ipfs.mjs out --dry-run
+```
 
 ### 配置 ENS 域名 (例如 `yourname.eth.limo`)
 
-1. 在 4EVERLAND 部署成功后，进入项目详情页的 **Domains** 选项卡。
-2. 添加您的 ENS 域名（例如 `yourname.eth`）。
-3. 系统会提供一个 **Content Hash**。
-4. 前往 ENS 官方 App (app.ens.domains)，在您的域名设置中，将 **Content Hash** 更新为上述值。
-5. 等待链上交易确认后，您就可以通过 Web3 浏览器直接访问 `yourname.eth`，或者通过 Web2 网关访问 `https://yourname.eth.limo`。
+1. 打开 [app.ens.domains](https://app.ens.domains)，进入你的 ENS 名称。
+2. **Records → Edit Records → Other → Content Hash**。
+3. 填入 `ipfs://<cid>`（必须带 `ipfs://` 前缀）。
+4. 用 Manager 钱包确认交易，等待上链。
+5. 访问 `https://yourname.eth.limo`；首次或更新后可能需要等待网关缓存。
 
 > **IPFS 部署注意事项（重要）**：
 >
 > - 本项目已在 `next.config.ts` 中设置 `trailingSlash: true`。IPFS 网关（包括 `.eth.limo`）按「目录 + `index.html`」解析 URL，**不会**像 Vercel/Netlify 那样把 `/en` 映射到 `en.html`。因此 `/en`、`/experience` 等页面必须导出为 `en/index.html`、`experience/index.html` 这种目录结构才能通过网关访问；站内链接也因此统一带结尾斜杠（如 `/en/experience/`）。
 > - **每次重新部署后 IPFS CID 都会变化**，必须重新到 app.ens.domains 更新 Content Hash，否则 `.eth.limo` 仍指向旧版本。
 > - 更新 Content Hash 后，`.limo` 网关可能有几分钟到几小时的缓存，页面未生效时先等待再排查。
+> - 单一固定点有丢失风险：建议同时在第二个服务（如 Filebase）固定同一 CID，避免某家服务清理内容后站点直接打不开。
 > - 本地预览构建产物请用 `pnpm start`（内部是 `npx serve out`）；静态导出模式不支持 `next start`。
 
 ## 📄 许可证
