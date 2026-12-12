@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # 读取代码 + 在该提交下写评论（部署完成通知）
+  contents: write
 
 concurrency:
   group: deploy-ipfs
@@ -43,4 +44,11 @@ jobs:
         run: pnpm build
 
       - name: Upload out/ to Pinata
+        env:
+          # 用于在提交下留部署通知评论；未配置时脚本自动跳过
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 可选：填了就把 CID 额外推到该 webhook（企业微信 / 飞书 / Telegram 等）
+          DEPLOY_WEBHOOK: ${{ secrets.DEPLOY_WEBHOOK }}
+          # 可选：Pinata 专用网关，形如 xxx.mypinata.cloud，用于优先自检
+          PINATA_GATEWAY: ${{ secrets.PINATA_GATEWAY }}
         run: node scripts/deploy-ipfs.mjs out

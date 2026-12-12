@@ -205,3 +205,114 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     ].join("\n"),
   );
 }
+
+// 运行页顶部的通知条：不展开日志也能看到 contenthash，手机可直接长按复制
+console.log(`::notice title=IPFS 部署完成::contenthash 为 ipfs://${cid}`);
+
+/**
+ * 把本次部署结果主动推送出去，省得每次回来翻日志。
+ *
+ * 1. 在该提交下留一条评论：GitHub 会给提交作者推送通知（手机 App / 邮件），
+ *    评论里的代码块在手机上点右上角即可复制。
+ * 2. 若配置了 DEPLOY_WEBHOOK，额外 POST 一条 JSON 到该地址（企业微信 / 飞书 / Telegram 等）。
+ */
+async function notify() {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const sha = process.env.GITHUB_SHA;
+  const token = process.env.GITHUB_TOKEN;
+  const shortSha = sha ? sha.slice(0, 7) : "unknown";
+
+  const message = [
+    `## IPFS 部署完成 · ${shortSha}`,
+    "",
+    "**目录 CID**",
+    "",
+    "```",
+    cid,
+    "```",
+    "",
+    "**contenthash — 填到 ENS 用这个**",
+    "",
+    "```",
+    `ipfs://${cid}`,
+    "```",
+    "",
+    `- 文件数：${relativePaths.length}`,
+    `- 自检：${verifiedUrl ? `通过（${verifiedUrl}）` : "未通过，请用浏览器确认"}`,
+    `- 预览：https://dweb.link/ipfs/${cid}/`,
+    `- 备用：https://ipfs.io/ipfs/${cid}/`,
+    "",
+    "更新 ENS：[app.ens.domains](https://app.ens.domains/jiangban.eth) → Records → Other → Content Hash，粘贴上面的 contenthash，确认交易后等 eth.limo 缓存。",
+  ].join("\n");
+
+  if (repo && sha && token) {
+    const api = `https://api.github.com/repos/${repo}`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    };
+    const marker = "## IPFS 部署完成";
+
+    try {
+      // 同一提交重复部署时更新原有评论，避免堆一长串
+      let existingId = null;
+      try {
+        const listResponse = await fetch(`${api}/commits/${sha}/comments?per_page=100`, {
+          headers,
+        });
+        if (listResponse.ok) {
+          const comments = await listResponse.json();
+          existingId = comments.find((item) => item.body?.startsWith(marker))?.id ?? null;
+        }
+      } catch {
+        // 查不到就当作没有，直接新建
+      }
+
+      const response = existingId
+        ? await fetch(`${api}/comments/${existingId}`, {
+            method: "PATCH",
+            headers,
+            body: JSON.stringify({ body: message }),
+          })
+        : await fetch(`${api}/commits/${sha}/comments`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ body: message }),
+          });
+
+      if (response.ok) {
+        console.log(
+          `[deploy] 已${existingId ? "更新" : "发布"}提交评论，GitHub 会推送通知。`,
+        );
+      } else {
+        const text = await response.text().catch(() => "");
+        console.warn(
+          `[deploy] 提交评论失败：HTTP ${response.status} ${text.slice(0, 120)}`,
+        );
+      }
+    } catch (error) {
+      console.warn("[deploy] 提交评论异常：", error.message);
+    }
+  }
+
+  const webhook = process.env.DEPLOY_WEBHOOK;
+  if (webhook) {
+    const text = `IPFS 部署完成（${shortSha}）\ncontenthash: ipfs://${cid}\n预览: https://dweb.link/ipfs/${cid}/`;
+    try {
+      const response = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        // text 供 Slack / Telegram 一类使用，content 供企业微信 / 飞书机器人使用
+        body: JSON.stringify({ text, content: text, msgtype: "text", cid }),
+      });
+      console.log(
+        response.ok ? "[deploy] webhook 通知已发送。" : `[deploy] webhook 返回 HTTP ${response.status}`,
+      );
+    } catch (error) {
+      console.warn("[deploy] webhook 发送失败：", error.message);
+    }
+  }
+}
+
+await notify();
