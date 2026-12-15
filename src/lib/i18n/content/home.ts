@@ -73,6 +73,11 @@ export type HomeContent = {
     /** ENS 网关访问说明：前缀 + 域名 + 后缀 */
     accessPrefix: LocalizedText;
     accessSuffix: LocalizedText;
+    /** GitHub Pages 访问说明：前缀 + 链接文字 + 链接地址 + 后缀 */
+    githubPrefix: LocalizedText;
+    githubLabel: string;
+    githubHref: string;
+    githubSuffix: LocalizedText;
     /** 面向智能体入口 */
     forAgents: LocalizedText;
   };
@@ -182,6 +187,16 @@ export const homeContent: HomeContent = {
     accessSuffix: {
       zh: "访问，托管于 IPFS",
       en: "Hosted on IPFS",
+    },
+    githubPrefix: {
+      zh: "通过",
+      en: "Access via",
+    },
+    githubLabel: "qinjiangban.github.io",
+    githubHref: "https://qinjiangban.github.io",
+    githubSuffix: {
+      zh: "访问，托管于 GitHub 服务器",
+      en: "Hosted on GitHub servers",
     },
     forAgents: {
       zh: "面向智能体",
