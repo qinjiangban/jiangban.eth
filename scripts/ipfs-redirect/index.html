@@ -8,8 +8,10 @@
 <link rel="canonical" href="https://qinjiangban.github.io/">
 <script>
   (function () {
+    // 本地文件（file://）或 Windows 盘符路径不保留路径，直接回站点根
+    var local = location.protocol === "file:" || /^\/[A-Za-z]:\//.test(location.pathname);
     // 兼容子域名网关（jiangban.eth.limo/...）和路径网关（xxx/ipfs/<cid>/...）
-    var path = location.pathname.replace(/^\/ipfs\/[^/]+/, "");
+    var path = local ? "/" : location.pathname.replace(/^\/ipfs\/[^/]+/, "");
     if (!path) path = "/";
     if (path.charAt(0) !== "/") path = "/" + path;
     location.replace("https://qinjiangban.github.io" + path + location.search + location.hash);
