@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { GitHubIcon } from "@/components/icons";
 import { localizePath } from "@/lib/i18n/config";
 import { homeContent } from "@/lib/i18n/content/home";
 import { pick, type LocaleProps } from "@/lib/i18n/content/types";
@@ -25,22 +24,6 @@ export default function SiteBadge({ locale }: LocaleProps) {
           jiangban.eth
         </Link>
         <span>{pick(content.accessSuffix, locale)}</span>
-      </p>
-
-      {/* 同一份静态产物也托管在 GitHub Pages，作为无 IPFS 网关时的备用入口 */}
-      <p className="flex flex-wrap items-center justify-center gap-x-1 text-xs leading-5 text-zinc-500">
-        <span>{pick(content.githubPrefix, locale)}</span>
-        <Link
-          href={content.githubHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-mono leading-5 text-zinc-500 transition-colors hover:text-brand"
-          aria-label={content.githubLabel}
-        >
-          <GitHubIcon className="block size-4 shrink-0" aria-hidden />
-          {content.githubLabel}
-        </Link>
-        <span>{pick(content.githubSuffix, locale)}</span>
       </p>
 
       <Link
