@@ -5,8 +5,8 @@ name: Deploy to GitHub Pages
 #    https://qinjiangban.github.io
 # 2. 仓库 Settings → Pages → Build and deployment → Source 选 "GitHub Actions"
 #
-# 与 deploy-ipfs.yml 并行：同一份 out/ 产物同时发布到 GitHub Pages 和 IPFS。
 # 用官方 Pages artifact 部署，不需要 PAT，也不需要额外 Secret。
+# IPFS 侧由 4EVERLAND 控制台连接本 GitHub 仓库自动构建并发布。
 
 on:
   push:

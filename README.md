@@ -94,33 +94,21 @@ pnpm start
 
 ## 📦 去中心化部署指南
 
-本项目已被配置为纯静态输出（`output: 'export'`），可部署到任何 IPFS 固定服务。当前方案是 **Pinata + GitHub Actions**：
+本项目已被配置为纯静态输出（`output: 'export'`），可部署到任何 IPFS 固定服务。去中心化侧当前使用 **4EVERLAND Hosting**（连接 GitHub 仓库自动构建并发布到 IPFS）：
 
-- 4EVERLAND 控制台已不可用（`dashboard.4everland.org` 返回 404），不再作为推荐路径。
-- Fleek Hosting 已于 2026-01-31 停止服务，也不要用旧教程里的 Fleek 流程。
+- Fleek Hosting 已于 2026-01-31 停止服务，不要用旧教程里的 Fleek 流程。
 
-### 使用 Pinata 部署至 IPFS（自动）
+### 使用 4EVERLAND 部署至 IPFS
 
-1. 在 [Pinata](https://app.pinata.cloud/developers/api-keys) 创建 API Key，拿到 **JWT**。
-2. 在 GitHub 仓库 `Settings → Secrets and variables → Actions` 添加 `PINATA_JWT`。
-3. 推送到 `main` 分支，工作流 `.github/workflows/deploy-ipfs.yml` 会自动：
-   - 安装依赖并执行 `pnpm build`；
-   - 用 `scripts/deploy-ipfs.mjs` 把 `out/` 作为**目录**上传到 Pinata；
-   - 输出目录 CID、`ipfs://<cid>` 和网关预览链接，并做一次根路径自检。
-4. 在 Actions 运行摘要里复制 **contenthash**（`ipfs://<cid>`）。
+1. 将代码推送到 GitHub（`main` 分支）。
+2. 打开 [4EVERLAND Dashboard](https://dashboard.4everland.org/) → **Hosting → New Project**，导入 `qinjiangban/qinjiangban.github.io` 仓库。
+3. 构建配置：
+   - **Framework Preset**：`Next.js`
+   - **Build Command**：`pnpm build`
+   - **Output Directory**：`out`
+4. 点击 **Deploy**。4EVERLAND 会自动构建并把 `out/` 发布到 IPFS，结束后在项目详情里给出新的 CID。
 
-### 手动部署（不走 CI）
-
-```bash
-pnpm build
-PINATA_JWT=你的JWT pnpm deploy:ipfs
-```
-
-只想检查文件结构、不上传时：
-
-```bash
-node scripts/deploy-ipfs.mjs out --dry-run
-```
+之后每次 push 到 `main`，4EVERLAND 会自动重新构建并生成新的 CID；到项目详情复制新 CID，按下面的步骤更新 ENS。
 
 ### 配置 ENS 域名 (例如 `yourname.eth.limo`)
 
@@ -140,7 +128,7 @@ node scripts/deploy-ipfs.mjs out --dry-run
 
 ### GitHub Pages 同步部署（备用入口）
 
-同一份 `out/` 产物会同时发布到 GitHub Pages：<https://qinjiangban.github.io>（根路径），不依赖 IPFS 网关，内容与 `jiangban.eth.limo` 一致。工作流 `.github/workflows/deploy-pages.yml` 在 push `main` 时与 IPFS 部署并行触发。
+同一份 `out/` 产物会同时发布到 GitHub Pages：<https://qinjiangban.github.io>（根路径），不依赖 IPFS 网关，内容与 `jiangban.eth.limo` 一致。工作流 `.github/workflows/deploy-pages.yml` 在 push `main` 时自动触发。
 
 启用前提只有两步：
 
