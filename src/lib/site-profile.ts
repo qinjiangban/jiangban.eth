@@ -69,18 +69,6 @@ export const siteProfile = {
         "以黑白极简为核心的数字设计哲学，以开放规范与技能形式发布，包含 UI、品牌、Figma、代码与视频资产。",
     },
     {
-      id: "agent-merchant-builder",
-      name: "Agent Merchant Builder",
-      nameZh: "智能体商家架构师",
-      type: "Agent expert / Skill",
-      typeZh: "Agent 专家 / 技能",
-      url: "https://www.workbuddy.cn/share/asset?shareCode=y5oPOCqNbuuzAv8tZ2Nn2M&sig=wwxzF0TmO6fNW_O2",
-      description:
-        "A WorkBuddy agent expert that turns a merchant into an agent-ready business AI agents can discover, call, order from, pay, and audit, aligned with the UTP six transaction primitives.",
-      descriptionZh:
-        "WorkBuddy 上的 Agent 专家，把商户改造成可被 AI Agent 发现、调用、下单、付款与审计的商家，并对齐 UTP 六原语。",
-    },
-    {
       id: "satoshi-nakamoto-is-ai",
       name: "Satoshi Nakamoto Is AI",
       nameZh: "《中本聪是AI》科幻悬疑短文小说",

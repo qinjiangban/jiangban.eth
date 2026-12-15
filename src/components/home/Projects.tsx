@@ -131,21 +131,6 @@ export default function Projects({ locale }: LocaleProps) {
           />
 
           <ProjectRow
-            title={pick(content.agentMerchant.title, locale)}
-            tags={pickList(content.agentMerchant.tags, locale)}
-            href={content.agentMerchant.href}
-            icon={
-              <Image
-                src="/logo/agent-merchant.png"
-                alt=""
-                width={40}
-                height={40}
-                className="size-full object-cover"
-              />
-            }
-          />
-
-          <ProjectRow
             title={pick(content.novel.title, locale)}
             tags={pickList(content.novel.tags, locale)}
             href={content.novel.href}

@@ -19,7 +19,6 @@ const PROJECT_SCHEMA_TYPE: Record<string, string> = {
   coolha: "WebSite",
   agentbus: "WebSite",
   "taiji-digital-minimalism": "CreativeWork",
-  "agent-merchant-builder": "SoftwareApplication",
   "satoshi-nakamoto-is-ai": "Book",
 };
 

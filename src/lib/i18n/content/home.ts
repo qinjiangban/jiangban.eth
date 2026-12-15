@@ -60,12 +60,6 @@ export type HomeContent = {
       tags: LocalizedList;
       href: string;
     };
-    /** 智能体商家架构师：Agent 专家 */
-    agentMerchant: {
-      title: LocalizedText;
-      tags: LocalizedList;
-      href: string;
-    };
     /** 《中本聪是AI》科幻悬疑短文小说：公众号合集，外链 */
     novel: {
       title: LocalizedText;
@@ -79,6 +73,11 @@ export type HomeContent = {
     /** ENS 网关访问说明：前缀 + 域名 + 后缀 */
     accessPrefix: LocalizedText;
     accessSuffix: LocalizedText;
+    /** GitHub Pages 访问说明：前缀 + 链接文字 + 链接地址 + 后缀 */
+    githubPrefix: LocalizedText;
+    githubLabel: string;
+    githubHref: string;
+    githubSuffix: LocalizedText;
     /** 面向智能体入口 */
     forAgents: LocalizedText;
   };
@@ -167,17 +166,6 @@ export const homeContent: HomeContent = {
       },
       href: "https://qinjiangban.github.io/taiji-digital-minimalism/",
     },
-    agentMerchant: {
-      title: {
-        zh: "智能体商家架构师",
-        en: "Agent Commerce Architect",
-      },
-      tags: {
-        zh: ["Agent 专家", "WorkBuddy"],
-        en: ["Agent Expert", "WorkBuddy"],
-      },
-      href: "https://www.workbuddy.cn/share/asset?shareCode=y5oPOCqNbuuzAv8tZ2Nn2M&sig=wwxzF0TmO6fNW_O2",
-    },
     novel: {
       title: {
         zh: "《中本聪是AI》科幻悬疑短文小说",
@@ -199,6 +187,16 @@ export const homeContent: HomeContent = {
     accessSuffix: {
       zh: "访问，托管于 IPFS",
       en: "Hosted on IPFS",
+    },
+    githubPrefix: {
+      zh: "通过",
+      en: "Access via",
+    },
+    githubLabel: "GitHub qinjiangban.github.io",
+    githubHref: "https://qinjiangban.github.io",
+    githubSuffix: {
+      zh: "访问，托管于 GitHub 服务器",
+      en: "Hosted on GitHub servers",
     },
     forAgents: {
       zh: "面向智能体",
