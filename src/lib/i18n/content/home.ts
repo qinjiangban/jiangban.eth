@@ -192,7 +192,7 @@ export const homeContent: HomeContent = {
       zh: "通过",
       en: "Access via",
     },
-    githubLabel: "GitHub qinjiangban.github.io",
+    githubLabel: "qinjiangban.github.io",
     githubHref: "https://qinjiangban.github.io",
     githubSuffix: {
       zh: "访问，托管于 GitHub 服务器",
