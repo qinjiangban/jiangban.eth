@@ -140,16 +140,14 @@ node scripts/deploy-ipfs.mjs out --dry-run
 
 ### GitHub Pages 同步部署（备用入口）
 
-同一份 `out/` 产物也会发布到 GitHub Pages 用户站 <https://qinjiangban.github.io>，不依赖 IPFS 网关，内容与 `jiangban.eth.limo` 一致。工作流 `.github/workflows/deploy-pages.yml` 在 push `main` 时与 IPFS 部署并行触发。
+同一份 `out/` 产物会同时发布到 GitHub Pages：<https://qinjiangban.github.io>（根路径），不依赖 IPFS 网关，内容与 `jiangban.eth.limo` 一致。工作流 `.github/workflows/deploy-pages.yml` 在 push `main` 时与 IPFS 部署并行触发。
 
-首次配置：
+启用前提只有两步：
 
-1. 新建公开仓库 `qinjiangban/qinjiangban.github.io`（**仓库名必须与用户名完全一致**才会挂在根路径；建在其他仓库名下时地址会变成 `qinjiangban.github.io/<仓库名>/`）。
-2. 该仓库 `Settings → Pages → Source` 选 **Deploy from a branch**，分支 `main`，目录 `/ (root)`，保存。
-3. 在 [Fine-grained tokens](https://github.com/settings/personal-access-tokens/new) 创建 PAT：Repository access 只选 `qinjiangban.github.io`，Repository permissions 勾 **Contents: Read and write**。
-4. 在 `jiangban.eth` 仓库 `Settings → Secrets and variables → Actions → Secrets` 新建 `PAGES_DEPLOY_TOKEN`，粘贴上一步的 token。
+1. 把本仓库改名为 `qinjiangban.github.io`（**仓库名必须与 GitHub 用户名完全一致**，Pages 才会挂在根路径 `https://qinjiangban.github.io`；叫别的名字会变成 `qinjiangban.github.io/<仓库名>/`）。
+2. 仓库 `Settings → Pages → Build and deployment → Source` 选 **GitHub Actions**。
 
-工作流会把 `out/` 连同 `.nojekyll` 强制推送到 `qinjiangban.github.io` 仓库的 `main` 分支，由 GitHub Pages 自动发布。因为部署在根路径，不需要 `basePath`，构建配置与 IPFS 版本完全相同。
+工作流用官方 `actions/upload-pages-artifact` + `actions/deploy-pages` 发布 `out/`，不需要 PAT，也不需要额外 Secret。因为部署在根路径，不需要 `basePath`，构建配置与 IPFS 版本完全相同。
 
 ## 📄 许可证
 
